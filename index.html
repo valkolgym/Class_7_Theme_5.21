@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Розгалуження та оператор if у Python</title>
+<meta name="claude:search" content="Навчальна сторінка з інформатики про алгоритми з розгалуженням та оператор if у Python. Містить теорію, анімовану блок-схему, приклади коду та тест із перевіркою відповідей.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Golos+Text:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef5f4;--card:#fff;--ink:#14303a;--line:#b9d3d1;--acc:#0b7a75;--yes:#2e8b3e;--no:#c2410c;--code:#12303a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2128;--card:#17303a;--ink:#e3f0ef;--line:#35555c;--acc:#4fd1c5;--yes:#6fd17f;--no:#ff9a62;--code:#081418}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2128;--card:#17303a;--ink:#e3f0ef;--line:#35555c;--acc:#4fd1c5;--yes:#6fd17f;--no:#ff9a62;--code:#081418}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Golos Text',sans-serif}
+main,header,nav{max-width:760px;margin:auto;padding:0 18px}
+h1,h2{font-family:Unbounded,sans-serif;line-height:1.3}h1{font-size:clamp(1.5rem,5vw,2.3rem);margin:32px 0 8px}h2{font-size:1.3rem;margin:48px 0 12px;color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px}a{color:var(--acc)}
+.box,figure{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+pre{background:var(--code);color:#d9f2ee;padding:14px;border-radius:10px;overflow-x:auto;font:14px/1.5 'JetBrains Mono',monospace}code{font-family:'JetBrains Mono',monospace}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grid>*{margin:0;min-width:0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:7px 14px}
+button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--acc)}input{width:110px}
+svg{display:block;width:100%;max-width:430px;margin:auto}svg text{fill:var(--ink);font-size:15px;text-anchor:middle}
+.s{fill:var(--card);stroke:var(--acc);stroke-width:2}.p{fill:none;stroke:var(--line);stroke-width:3}
+.p.on{stroke-dasharray:9 6;animation:run .6s linear infinite}.y.on{stroke:var(--yes)}.n.on{stroke:var(--no)}.s.on{stroke-width:5}
+@keyframes run{to{stroke-dashoffset:-15}}
+.drop{stroke:#3b9ae1;stroke-width:3;animation:fall 1s linear infinite}@keyframes fall{from{transform:translateY(0);opacity:1}to{transform:translateY(45px);opacity:0}}
+.l{opacity:.18}.lit{opacity:1}
+.ok{border-color:var(--yes)!important;border-width:3px}.bad{border-color:var(--no)!important;border-width:3px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600}fieldset button{display:block;width:100%;text-align:left;margin:7px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header>
+<h1>Розгалуження: як програма приймає рішення</h1>
+<p>Тема 21. Умовний оператор <code>if</code> у Python. Введіть вік і простежте, якою гілкою піде алгоритм.</p>
+<figure>
+<label>Вік: <input id="age" type="number" value="20"></label>
+<svg viewBox="0 0 400 270" role="img" aria-label="Блок-схема повного розгалуження">
+<path class="p on" d="M200 40V60"/><path id="py" class="p y" d="M130 95H90V155M90 195V225H200V235"/><path id="pn" class="p n" d="M270 95H310V155M310 195V225H200V235"/>
+<rect class="s" x="135" y="5" width="130" height="35" rx="17"/><text x="200" y="28">Ввести вік</text>
+<path class="s" d="M200 60L270 95L200 130L130 95Z"/><text x="200" y="100">вік ≥ 18?</text>
+<text x="105" y="82">Так</text><text x="295" y="82">Ні</text>
+<rect id="by" class="s" x="20" y="155" width="140" height="40"/><text x="90" y="180">Можна кермувати</text>
+<rect id="bn" class="s" x="240" y="155" width="140" height="40"/><text x="310" y="180">Ще зарано</text>
+<rect class="s" x="135" y="235" width="130" height="32" rx="16"/><text x="200" y="256">Кінець</text>
+</svg></figure>
+</header>
+<nav><a href="#vysl">Висловлювання</a><a href="#oper">Оператори</a><a href="#alg">Алгоритм</a><a href="#py-if">if, else, elif</a><a href="#pr">Приклади</a><a href="#test">Тест</a></nav>
+<main>
+<h2 id="vysl">Висловлювання</h2>
+<p><b>Висловлювання</b> — розповідне речення, про яке можна сказати, істинне воно чи хибне. «Київ — столиця України» істинне, а «2 + 5 = 8» хибне. Запитання, накази та вітання («Привіт!») висловлюваннями не є.</p>
+<p><b>Умовне висловлювання</b> пов’язує умову з дією: <i>якщо</i> йде дощ, <i>то</i> взяти парасольку.</p>
+<figure><svg viewBox="0 0 300 150" role="img" aria-label="Анімація: людина з парасолькою під дощем">
+<g class="drop"><path d="M40 10v12M85 25v12M230 8v12M270 30v12"/></g><g class="drop" style="animation-delay:.5s"><path d="M60 40v12M115 5v12M190 12v12M250 55v12"/></g>
+<path d="M95 70Q150 10 205 70Z" fill="#e4572e"/><path d="M150 70V105M150 92V125L135 145M150 125L165 145" stroke="currentColor" stroke-width="4" fill="none"/><circle cx="135" cy="90" r="11" fill="#f2b880"/>
+</svg></figure>
+<p>У Python істинність зберігає логічний тип <code>bool</code> з двома значеннями: <code>True</code> та <code>False</code>.</p>
+
+<h2 id="oper">Оператори порівняння та логічні</h2>
+<div class="tw"><table><tr><th>Оператор</th><th>Значення</th><th>Приклад → результат</th></tr>
+<tr><td><code>&gt;</code> <code>&lt;</code></td><td>більше, менше</td><td><code>10 &gt; 5</code> → True</td></tr>
+<tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>не менше, не більше</td><td><code>5 &lt;= 4</code> → False</td></tr>
+<tr><td><code>==</code></td><td>дорівнює</td><td><code>5 == 5</code> → True</td></tr>
+<tr><td><code>!=</code></td><td>не дорівнює</td><td><code>5 != 5</code> → False</td></tr>
+<tr><td><code>and</code></td><td>істинні обидві умови</td><td><code>5&lt;10 and 7&lt;3</code> → False</td></tr>
+<tr><td><code>or</code></td><td>істинна хоча б одна</td><td><code>5&lt;10 or 7&lt;3</code> → True</td></tr>
+<tr><td><code>not</code></td><td>заперечення</td><td><code>not (10&lt;5)</code> → True</td></tr></table></div>
+<p><code>=</code> присвоює значення, а <code>==</code> порівнює.</p>
+
+<h2 id="alg">Алгоритм розгалуження</h2>
+<p>Це алгоритм, у якому набір команд залежить від умови.</p>
+<div class="grid"><div class="box"><b>Неповне</b><br>Якщо «Так», виконуються команди. Якщо «Ні», програма одразу йде далі.</div><div class="box"><b>Повне</b><br>Якщо «Так», виконуються команди 1, якщо «Ні» — команди 2. Потім програма йде далі.</div></div>
+<p>У Scratch це блоки «якщо … то» та «якщо … то … інакше».</p>
+
+<h2 id="py-if">if, else, elif</h2>
+<p>Після умови ставлять двокрапку, а команди блоку пишуть з відступом.</p>
+<div class="grid"><pre># неповне
+if pogoda == 'дощ':
+    print('Візьми парасольку')</pre><pre># повне
+if pogoda == 'сонце':
+    print('Гарної прогулянки!')
+else:
+    print('Візьми парасольку')</pre></div>
+<p><code>elif</code> («інакше якщо») перевіряє наступну умову, коли попередні хибні:</p>
+<pre>klas = int(input('Ваш клас: '))
+if 1 &lt;= klas and klas &lt;= 4:
+    print('Початкова школа')
+elif 5 &lt;= klas and klas &lt;= 9:
+    print('Середня школа')
+elif klas == 10 or klas == 11:
+    print('Старша школа')
+else:
+    print('Такого класу немає')</pre>
+
+<h2 id="pr">Приклади застосування</h2>
+<div class="grid">
+<div class="box"><b>Світлофор</b>
+<svg viewBox="0 0 60 150" style="max-width:60px" aria-label="Світлофор"><rect width="60" height="150" rx="12" fill="#223"/><circle class="l" cx="30" cy="30" r="18" fill="#f44"/><circle class="l" cx="30" cy="75" r="18" fill="#fc3"/><circle class="l" cx="30" cy="120" r="18" fill="#4d6"/></svg>
+<p id="light" aria-live="polite"></p></div>
+<div class="box"><b>Парність і кратність</b><p>Число ділиться на <i>n</i>, якщо остача <code>% n</code> дорівнює 0.</p>
+<input id="num" type="number" value="12" aria-label="Число"><p id="div" aria-live="polite"></p></div>
+<div class="box"><b>Решта в магазині</b><p>Маємо <input id="money" type="number" value="100" aria-label="Гроші"> грн<br>Покупка <input id="price" type="number" value="75" aria-label="Ціна"> грн</p><p id="rest" aria-live="polite"></p></div>
+<div class="box"><b>Пароль (зразок: 2580)</b><p><input id="pass" inputmode="numeric" aria-label="Пароль"></p><p id="pw" aria-live="polite"></p></div>
+</div>
+<h2>Спробуйте самі</h2>
+<div class="box"><ol><li>За температурою води визначте її стан: лід, вода чи пара.</li><li>Розв’яжіть рівняння ax = b (один корінь, жодного, безліч).</li><li>Порахуйте, скільки з трьох чисел додатні.</li><li>Перевірте, чи є трицифрове число паліндромом.</li></ol></div>
+
+<h2 id="test">Перевірте себе</h2>
+<div id="quiz"></div>
+<p id="score" aria-live="polite" style="font-weight:600"></p>
+<button id="again">Пройти ще раз</button>
+<p></p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+function age(){const v=$('age').value,y=v!==''&&+v>=18,n=v!==''&&!y;
+for(const[i,f]of[['py',y],['by',y],['pn',n],['bn',n]])$(i).classList.toggle('on',f)}
+function num(){const s=$('num').value,v=+s;$('div').textContent=s===''||!Number.isInteger(v)?'Введіть ціле число.':`${v%2?'Непарне':'Парне'}. На 3 ${v%3?'не ':''}ділиться.`}
+function shop(){const a=$('money').value,b=$('price').value,d=Math.round((a-b)*100)/100;$('rest').textContent=a===''||b===''?'Введіть обидві суми.':d>=0?`Решта: ${d} грн`:`Не вистачає ${-d} грн`}
+function pw(){const v=$('pass').value;$('pw').textContent=!v?'':!/^\d{4}$/.test(v)?'Потрібно ввести 4 цифри':v==='2580'?'Пароль правильний':'Пароль неправильний'}
+[['age',age],['num',num],['money',shop],['price',shop],['pass',pw]].forEach(([i,f])=>{$(i).oninput=f;f()});
+let t=0;const lamps=document.querySelectorAll('.l');
+function light(){lamps.forEach((l,i)=>l.classList.toggle('lit',i===t));$('light').textContent=['Червоне: стій','Жовте: чекай','Зелене: йди'][t]}
+light();setInterval(()=>{t=(t+1)%3;light()},2000);
+// перший варіант у кожному питанні правильний
+const Q=[
+['Що є висловлюванням?',['7 більше за 3','Котра година?','Зачини вікно!'],'Лише це речення можна оцінити як істинне чи хибне.'],
+['Які значення має тип bool?',['True і False','1, 2 і 3','Будь-який текст'],'Логічний тип має два значення.'],
+['Як перевірити, що a дорівнює b?',['a == b','a = b','a != b'],'== порівнює, = присвоює.'],
+['Результат: (5 > 10) or (7 > 3)',['True','False','Помилка'],'Для or досить однієї істинної умови.'],
+['Результат: not (5 < 10)',['False','True','5'],'5 < 10 істинне, not змінює його на False.'],
+['Коли виконується блок else?',['Коли умова if хибна','Коли умова if істинна','Завжди'],'else — це «інакше».'],
+['x = 4; if x > 5: print("A"), else: print("B"). Що виведеться?',['B','A','AB'],'4 > 5 хибне.'],
+['Яка умова перевіряє парність n?',['n % 2 == 0','n / 2 == 0','n % 2 == 1'],'Остача від ділення парного числа на 2 дорівнює 0.']];
+let done,right;
+function quiz(){done=right=0;$('score').textContent='';$('quiz').innerHTML='';
+Q.forEach(([q,a,why],k)=>{const box=document.createElement('fieldset');box.className='box';
+const lg=document.createElement('legend');lg.textContent=`${k+1}. ${q}`;box.append(lg);const note=document.createElement('p');note.setAttribute('aria-live','polite');
+const btns=a.map((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{
+btns.forEach(e=>e.disabled=true);btns[0].classList.add('ok');if(i)b.classList.add('bad');else right++;
+note.textContent=(i?'Неправильно. ':'Правильно! ')+why;
+if(++done===Q.length)$('score').textContent=`Ваш результат: ${right} з ${Q.length}.`+(right<6?' Перечитайте теорію та спробуйте ще.':' Тему засвоєно добре.')};return b});
+box.append(...[...btns].sort(()=>Math.random()-.5),note);$('quiz').append(box)})}
+$('again').onclick=quiz;quiz();
+</script></body></html>
